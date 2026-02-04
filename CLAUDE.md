@@ -82,6 +82,35 @@ Webpack 5 compiles JS and SCSS from `src/phalcon-skeleton/` to `public/assets/ph
 
 Located in `db/migrations/<version>/`. Run with `php ./vendor/bin/phalcon-migrations run`.
 
+### Testing
+
+PHPUnit 11.5 unit tests in `tests/` (54 tests, 72 assertions). Requires Phalcon extension — run in Docker container.
+
+```bash
+# Run all tests
+docker exec -it <php-container> vendor/bin/phpunit
+
+# Composer scripts
+composer test              # All tests
+composer test:unit         # Unit tests only
+composer test:coverage     # HTML coverage report
+```
+
+Test base classes in `tests/_support/`:
+- `TestCase` — no DI, for pure function tests (Helper static methods)
+- `PhalconTestCase` — sets up/tears down Phalcon DI container per test
+
+Test coverage:
+- `tests/Unit/Library/HelperTest.php` — getFriendlyName, getFileSizeFormat, getRandomString, getUuid, getClientIp
+- `tests/Unit/Library/XlsTest.php` — addRow, getAlphas, setTitle, DEFAULT_TITLE
+- `tests/Unit/Library/QueueTest.php` — MAX_ERROR_COUNT, model status constants, model getters/setters
+- `tests/Unit/Common/Traits/HttpBehaviorTest.php` — jsonResponse (status codes, content types, JSON encoding)
+- `tests/Unit/Common/Behaviors/LoggableTest.php` — notify (INSERT/DELETE/UPDATE), logging disabled, unknown events
+
+Environment variables for tests come from `phpunit.xml.dist` `<php>` block (no `.env` needed). When mocking Phalcon models, use `Phalcon\Mvc\Model` (not `ModelInterface`) because `toArray()`, `getOldSnapshotData()`, `getUpdatedFields()` are on the concrete class. Note that Phalcon Model mock-on magic property access (`$model->id`) does not work — verify data via `toArray()` return values instead.
+
+Documentation: `docs/unit-testing.md`.
+
 ### Namespace Root
 
 `Skeleton\` — modules use `Skeleton\Modules\<Name>\`, providers use `Skeleton\Providers\`, libraries use `Skeleton\Library\`, queue handlers use `Skeleton\Queue\`, common code uses `Skeleton\Common\{Models,Controllers,Behaviors,Traits}`.

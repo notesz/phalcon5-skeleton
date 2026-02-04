@@ -43,3 +43,5 @@ composer.phar
 !/data/images/.gitkeep
 /data/files/*
 !/data/files/.gitkeep
+.phpunit.cache/
+coverage/

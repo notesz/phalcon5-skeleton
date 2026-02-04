@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         executionOrder="depends,defects"
+         failOnRisky="true"
+         failOnWarning="true"
+         beStrictAboutOutputDuringTests="true">
+
+    <testsuites>
+        <testsuite name="unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory>app/libraries</directory>
+            <directory>app/common</directory>
+            <directory>app/queue</directory>
+        </include>
+    </source>
+
+    <php>
+        <env name="PROJECT" value="skeleton-test"/>
+        <env name="BASE_URL" value="http://localhost"/>
+        <env name="ENVIRONMENT" value="test"/>
+        <env name="MODULES" value="frontend"/>
+        <env name="DATABASE_MASTER_HOST" value="localhost"/>
+        <env name="DATABASE_MASTER_USER" value="test"/>
+        <env name="DATABASE_MASTER_PASS" value="test"/>
+        <env name="DATABASE_MASTER_NAME" value="test"/>
+        <env name="DATABASE_SLAVE_HOST" value="localhost"/>
+        <env name="DATABASE_SLAVE_USER" value="test"/>
+        <env name="DATABASE_SLAVE_PASS" value="test"/>
+        <env name="DATABASE_SLAVE_NAME" value="test"/>
+        <env name="REDIS_HOST" value="localhost"/>
+        <env name="REDIS_PORT" value="6379"/>
+        <env name="REDIS_LIFETIME" value="3600"/>
+        <env name="MAIL_SENDER_NAME" value="Test"/>
+        <env name="MAIL_SENDER_EMAIL" value="test@test.com"/>
+        <env name="MAIL_SMTP_HOST" value="localhost"/>
+        <env name="MAIL_SMTP_PORT" value="587"/>
+        <env name="MAIL_SMTP_SECURE" value="tls"/>
+        <env name="MAIL_SMTP_USER" value="test"/>
+        <env name="MAIL_SMTP_PASSWORD" value="test"/>
+        <env name="MAIL_SMTP_ALLOW_SELF_SIGNED" value="false"/>
+        <env name="KEYCLOAK_ENABLE" value="false"/>
+        <env name="KEYCLOAK_SERVER_BASEURI" value="http://localhost"/>
+        <env name="KEYCLOAK_SERVER_URL" value="http://localhost"/>
+        <env name="KEYCLOAK_REALM" value="test"/>
+        <env name="KEYCLOAK_CLIENT_ID" value="test"/>
+        <env name="KEYCLOAK_CLIENT_SECRET" value="test"/>
+        <env name="KEYCLOAK_CALLBACK_URL" value="http://localhost/callback"/>
+        <env name="KEYCLOAK_VERSION" value="21.1.1"/>
+    </php>
+</phpunit>

@@ -21,8 +21,21 @@
   "authors" : [
     { "name": "Norbert Lakatos", "email": "norbert@innobotics.eu" }
   ],
+  "require-dev": {
+    "phpunit/phpunit": "^11.5"
+  },
   "autoload": {
     "files": ["app/helpers.php"]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "test:unit": "phpunit --testsuite=unit",
+    "test:coverage": "phpunit --coverage-html=coverage"
   },
   "keywords" : [ "skeleton" ],
   "type" : "project",
