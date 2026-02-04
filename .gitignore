@@ -23,6 +23,7 @@
 *.iws
 /out/
 .idea_modules/
+.claude
 atlassian-ide-plugin.xml
 com_crashlytics_export_strings.xml
 crashlytics.properties
