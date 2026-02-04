@@ -88,12 +88,9 @@ class Filestorage
 
 
             // Read extension and mime type
-            $mimeDetector = new MimeDetector();
-            $mimeDetector->setFile($filePath);
-            $fileType = $mimeDetector->getFileType();
-
-            $extension = !empty($fileType['ext']) ? $fileType['ext'] : 'unkown';
-            $mimetype = !empty($fileType['mime']) ? $fileType['mime'] : 'unkown';
+            $mimeDetector = new MimeDetector($filePath);
+            $extension = $mimeDetector->getFileExtension();
+            $mimetype = $mimeDetector->getMimeType();
 
 
             // Generate filename
@@ -125,7 +122,7 @@ class Filestorage
 
 
             // Create folder and copy file
-            \mkdir($this->config->filestorage->path . $dirname, 0777, true);
+            \mkdir($this->config->filestorage->path . $dirname, 0755, true);
             \copy($filePath, $this->config->filestorage->path . $dirname . '/' . $filename);
 
 

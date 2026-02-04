@@ -7,188 +7,125 @@ use Skeleton\Behaviors\Loggable;
 /**
  * Class Images
  */
-class Images extends \Skeleton\Common\Models\ModelBase
+class Images extends ModelBase
 {
     const TYPE_TEMP = 'tmp';
     const TYPE_TEMP_NAME = 'Temporarily file';
 
-    protected $id;
-    protected $type;
-    protected $parent_id;
-    protected $code;
-    protected $title;
-    protected $filename;
-    protected $dirname;
-    protected $order_number;
-    protected $resized;
-    protected $created_date;
+    protected ?int $id = null;
+    protected string $type = '';
+    protected ?int $parent_id = null;
+    protected string $code = '';
+    protected string $title = '';
+    protected string $filename = '';
+    protected string $dirname = '';
+    protected int $order_number = 0;
+    protected int $resized = 0;
+    protected string $created_date = '';
 
-    /**
-     * Initialize
-     */
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
 
         $this->addBehavior(new Loggable());
     }
 
-    /**
-     * @return integer
-     */
-    public function getId()
+    public function getId(): ?int
     {
         return $this->id;
     }
 
-    /**
-     * @param integer $id
-     */
-    public function setId($id)
+    public function setId(?int $id): void
     {
         $this->id = $id;
     }
 
-    /**
-     * @return string
-     */
-    public function getType()
+    public function getType(): string
     {
         return $this->type;
     }
 
-    /**
-     * @param string $type
-     */
-    public function setType(string $type)
+    public function setType(string $type): void
     {
         $this->type = $type;
     }
 
-    /**
-     * @return integer
-     */
-    public function getParentId()
+    public function getParentId(): ?int
     {
         return $this->parent_id;
     }
 
-    /**
-     * @param integer $parent_id
-     */
-    public function setParentId(int $parent_id)
+    public function setParentId(?int $parent_id): void
     {
         $this->parent_id = $parent_id;
     }
 
-    /**
-     * @return string
-     */
-    public function getCode()
+    public function getCode(): string
     {
         return $this->code;
     }
 
-    /**
-     * @param string $code
-     */
-    public function setCode(string $code)
+    public function setCode(string $code): void
     {
         $this->code = $code;
     }
 
-    /**
-     * @return string
-     */
-    public function getTitle()
+    public function getTitle(): string
     {
         return $this->title;
     }
 
-    /**
-     * @param string $title
-     */
-    public function setTitle(string $title)
+    public function setTitle(string $title): void
     {
         $this->title = $title;
     }
 
-    /**
-     * @return string
-     */
-    public function getFilename()
+    public function getFilename(): string
     {
         return $this->filename;
     }
 
-    /**
-     * @param string $filename
-     */
-    public function setFilename(string $filename)
+    public function setFilename(string $filename): void
     {
         $this->filename = $filename;
     }
 
-    /**
-     * @return string
-     */
-    public function getDirname()
+    public function getDirname(): string
     {
         return $this->dirname;
     }
 
-    /**
-     * @param string $dirname
-     */
-    public function setDirname(string $dirname)
+    public function setDirname(string $dirname): void
     {
         $this->dirname = $dirname;
     }
 
-    /**
-     * @return integer
-     */
-    public function getOrderNumber()
+    public function getOrderNumber(): int
     {
         return $this->order_number;
     }
 
-    /**
-     * @param integer $order_number
-     */
-    public function setOrderNumber(int $order_number)
+    public function setOrderNumber(int $order_number): void
     {
         $this->order_number = $order_number;
     }
 
-    /**
-     * @return integer
-     */
-    public function getResized()
+    public function getResized(): int
     {
         return $this->resized;
     }
 
-    /**
-     * @param integer $resized
-     */
-    public function setResized(int $resized)
+    public function setResized(int $resized): void
     {
         $this->resized = $resized;
     }
 
-    /**
-     * @return string
-     */
-    public function getCreatedDate()
+    public function getCreatedDate(): string
     {
         return $this->created_date;
     }
 
-    /**
-     * @param string $created_date
-     */
-    public function setCreatedDate(string $created_date)
+    public function setCreatedDate(string $created_date): void
     {
         $this->created_date = $created_date;
     }

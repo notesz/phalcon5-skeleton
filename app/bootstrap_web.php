@@ -3,7 +3,7 @@
 /**
  * Bootstrap for web.
  *
- * @copyright Copyright (c) 2023 innobotics (https://innobotics.eu)
+ * @copyright Copyright (c) 2026 innobotics (https://innobotics.eu)
  * @author Norbert Lakatos <norbert@innobotics.eu>
  */
 
@@ -13,34 +13,9 @@ use Phalcon\Di\ServiceProviderInterface;
 
 ini_set('memory_limit', '512M');
 
-date_default_timezone_set('Europe/Budapest');
-
-define('BASE_PATH', dirname(__DIR__));
-define('APP_PATH', BASE_PATH . '/app');
+require __DIR__ . '/bootstrap_common.php';
 
 try {
-
-    /**
-     * Composer
-     */
-    require BASE_PATH . '/vendor/autoload.php';
-
-    /**
-     * Environment variables
-     */
-    $dotenv = Dotenv\Dotenv::createImmutable(BASE_PATH);
-    $dotenv->load();
-
-    /**
-     * Error reporting
-     */
-    if ($_ENV['ENVIRONMENT'] === 'dev') {
-        error_reporting(E_ALL);
-        ini_set('display_errors', '1');
-    } else {
-        error_reporting(0);
-        ini_set('display_errors', '0');
-    }
 
     /**
      * The FactoryDefault Dependency Injector automatically registers the services that
@@ -56,7 +31,7 @@ try {
     /**
      * Include Autoloader
      */
-    include APP_PATH . '/config/loader.php';
+    require APP_PATH . '/config/loader.php';
 
     /**
      * Handle the request
@@ -66,6 +41,7 @@ try {
     /**
      * Register application modules
      */
+    $registerModules = [];
     foreach (explode(',', $_ENV['MODULES']) as $item) {
         $registerModules[$item] = ['className' => '\Skeleton\Modules\\' . \ucfirst($item) . '\Module'];
     }
@@ -74,7 +50,7 @@ try {
     /**
      * Register application providers
      */
-    $providers = include APP_PATH . '/config/providers.php';
+    $providers = require APP_PATH . '/config/providers.php';
     $providers = $providers['web'];
     foreach ($providers as $providerClass) {
         /** @var ServiceProviderInterface $provider */
@@ -93,10 +69,13 @@ try {
 
     $response->send();
 
-} catch (\Exception $e) {
-    echo $e->getMessage() . '<br>';
-    echo '<pre>' . $e->getTraceAsString() . '</pre>';
 } catch (\Throwable $e) {
-    echo $e->getMessage() . '<br>';
-    echo '<pre>' . $e->getTraceAsString() . '</pre>';
+    http_response_code(500);
+    if (isset($_ENV['ENVIRONMENT']) && $_ENV['ENVIRONMENT'] === 'dev') {
+        echo $e->getMessage() . '<br>';
+        echo '<pre>' . $e->getTraceAsString() . '</pre>';
+    } else {
+        error_log($e->getMessage() . "\n" . $e->getTraceAsString());
+        echo 'Internal Server Error';
+    }
 }

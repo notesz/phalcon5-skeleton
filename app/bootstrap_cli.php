@@ -3,7 +3,7 @@
 /**
  * Bootstrap for cli.
  *
- * @copyright Copyright (c) 2023 innobotics (https://innobotics.eu)
+ * @copyright Copyright (c) 2026 innobotics (https://innobotics.eu)
  * @author Norbert Lakatos <norbert@innobotics.eu>
  */
 
@@ -11,32 +11,7 @@ use Phalcon\Cli\Console;
 use Phalcon\Cli\Console\Exception as PhalconException;
 use Phalcon\Di\FactoryDefault\Cli as CliDI;
 
-date_default_timezone_set('Europe/Budapest');
-
-define('BASE_PATH', dirname(__DIR__));
-define('APP_PATH', BASE_PATH . '/app');
-
-/**
- * Composer
- */
-require BASE_PATH . '/vendor/autoload.php';
-
-/**
- * Environment variables
- */
-$dotenv = Dotenv\Dotenv::createImmutable(BASE_PATH);
-$dotenv->load();
-
-/**
- * Error reporting
- */
-if ($_ENV['ENVIRONMENT'] === 'dev') {
-    error_reporting(E_ALL);
-    ini_set('display_errors', '1');
-} else {
-    error_reporting(0);
-    ini_set('display_errors', '0');
-}
+require __DIR__ . '/bootstrap_common.php';
 
 /**
  * The FactoryDefault Dependency Injector automatically registers the services that
@@ -47,17 +22,17 @@ $di = new CliDI();
 /**
  * Include cli environment specific services
  */
-include APP_PATH . '/config/services_cli.php';
+require APP_PATH . '/config/services_cli.php';
 
 /**
  * Include Autoloader
  */
-include APP_PATH . '/config/loader.php';
+require APP_PATH . '/config/loader.php';
 
 /**
  * Register application providers
  */
-$providers = include APP_PATH . '/config/providers.php';
+$providers = require APP_PATH . '/config/providers.php';
 $providers = $providers['cli'];
 foreach ($providers as $providerClass) {
     /** @var ServiceProviderInterface $provider */
@@ -93,9 +68,9 @@ $arguments = ['module' => 'cli'];
 foreach ($argv as $k => $arg) {
     $arg = str_replace('-', '', $arg);
 
-    if ($k == 1) {
+    if ($k === 1) {
         $arguments['task'] = $arg;
-    } elseif ($k == 2) {
+    } elseif ($k === 2) {
         $arguments['action'] = $arg;
     } elseif ($k >= 3) {
         $arguments['params'][] = $arg;
@@ -107,10 +82,7 @@ try {
 } catch (PhalconException $e) {
     fwrite(STDERR, $e->getMessage() . PHP_EOL);
     exit(1);
-} catch (\Throwable $throwable) {
-    fwrite(STDERR, $throwable->getMessage() . PHP_EOL);
-    exit(1);
-} catch (\Exception $exception) {
-    fwrite(STDERR, $exception->getMessage() . PHP_EOL);
+} catch (\Throwable $e) {
+    fwrite(STDERR, $e->getMessage() . PHP_EOL);
     exit(1);
 }

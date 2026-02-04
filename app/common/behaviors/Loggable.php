@@ -8,78 +8,57 @@ use Phalcon\Di\Di;
 
 class Loggable implements BehaviorInterface
 {
-    protected $model;
+    protected ModelInterface $model;
 
-    /**
-     * @param ModelInterface $model
-     * @param string $method
-     * @param array $arguments
-     * @return void
-     */
-    public function missingMethod(ModelInterface $model, string $method, array $arguments = [])
+    public function missingMethod(ModelInterface $model, string $method, array $arguments = []): void
     {
     }
 
-    /**
-     * @param string $eventType
-     * @param ModelInterface $model
-     * @return false|void
-     */
-    public function notify(string $eventType, ModelInterface $model)
+    public function notify(string $eventType, ModelInterface $model): void
     {
         if (Di::getDefault()->get('config')->database_log->enable !== true) {
-            return false;
+            return;
         }
 
         $this->model = $model;
 
-        switch ($eventType) {
-            case 'afterCreate':
-                $this->log([
-                    'operation' => 'INSERT'
-                ]);
-                break;
-
-            case 'afterDelete':
-                $this->log([
-                    'operation' => 'DELETE'
-                ]);
-                break;
-
-            case 'afterUpdate':
-                $from = $this->model->getOldSnapshotData();
-                $to = $this->model->toArray();
-                $diff = $this->model->getUpdatedFields();
-
-                $updatedData = [];
-
-                foreach($diff as $key) {
-                    $updatedData[$key] = [
-                        'from' => $from[$key],
-                        'to' => $to[$key]
-                    ];
-                }
-
-                $this->log([
-                    'operation' => 'UPDATE',
-                    'diff' => $updatedData
-                ]);
-                break;
-        }
+        match ($eventType) {
+            'afterCreate' => $this->log(['operation' => 'INSERT']),
+            'afterDelete' => $this->log(['operation' => 'DELETE']),
+            'afterUpdate' => $this->logUpdate(),
+            default => null,
+        };
     }
 
-    /**
-     * @param array $messageData
-     * @return void
-     */
-    protected function log(array $messageData)
+    protected function logUpdate(): void
+    {
+        $from = $this->model->getOldSnapshotData();
+        $to = $this->model->toArray();
+        $diff = $this->model->getUpdatedFields();
+
+        $updatedData = [];
+
+        foreach ($diff as $key) {
+            $updatedData[$key] = [
+                'from' => $from[$key] ?? null,
+                'to' => $to[$key] ?? null
+            ];
+        }
+
+        $this->log([
+            'operation' => 'UPDATE',
+            'diff' => $updatedData
+        ]);
+    }
+
+    protected function log(array $messageData): void
     {
         $messageData['model'] = get_class($this->model);
         $messageData['model_id'] = $this->model->id;
         $messageData['model_data'] = $this->model->toArray();
 
         Di::getDefault()->get('log')->info(
-            json_encode($messageData)
+            json_encode($messageData, JSON_UNESCAPED_UNICODE)
         );
     }
 }

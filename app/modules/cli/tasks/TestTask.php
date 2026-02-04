@@ -5,7 +5,7 @@ namespace Skeleton\Modules\Cli\Tasks;
 /**
  * Test task.
  *
- * @copyright Copyright (c) 2023 innobotics (https://innobotics.eu)
+ * @copyright Copyright (c) 2026 innobotics (https://innobotics.eu)
  * @author Norbert Lakatos <norbert@innobotics.eu>
  */
 class TestTask extends \Phalcon\Cli\Task

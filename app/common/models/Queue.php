@@ -5,7 +5,7 @@ namespace Skeleton\Common\Models;
 /**
  * Class Queue
  */
-class Queue extends \Skeleton\Common\Models\ModelBase
+class Queue extends ModelBase
 {
     const STATUS_NEW     = 'new';
     const STATUS_PENDING = 'pending';
@@ -13,161 +13,107 @@ class Queue extends \Skeleton\Common\Models\ModelBase
     const STATUS_ERROR   = 'error';
     const STATUS_DIE     = 'die';
 
-    protected $id;
-    protected $task;
-    protected $data;
-    protected $created_datetime;
-    protected $timing_datetime;
-    protected $run_datetime;
-    protected $status;
-    protected $counter;
-    protected $error_message;
+    protected ?int $id = null;
+    protected string $task = '';
+    protected string $data = '';
+    protected string $created_datetime = '';
+    protected string $timing_datetime = '';
+    protected string $run_datetime = '';
+    protected string $status = '';
+    protected int $counter = 0;
+    protected string $error_message = '';
 
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
     }
 
-    /**
-     * @return integer
-     */
-    public function getId()
+    public function getId(): ?int
     {
         return $this->id;
     }
 
-    /**
-     * @param integer|null $id
-     */
-    public function setId(?int $id)
+    public function setId(?int $id): void
     {
         $this->id = $id;
     }
 
-    /**
-     * @return string
-     */
-    public function getTask()
+    public function getTask(): string
     {
         return $this->task;
     }
 
-    /**
-     * @param string $task
-     */
-    public function setTask(string $task)
+    public function setTask(string $task): void
     {
         $this->task = $task;
     }
 
-    /**
-     * @return string
-     */
-    public function getData()
+    public function getData(): string
     {
         return $this->data;
     }
 
-    /**
-     * @param string $data
-     */
-    public function setData(string $data)
+    public function setData(string $data): void
     {
         $this->data = $data;
     }
 
-    /**
-     * @return string
-     */
-    public function getCreatedDatetime()
+    public function getCreatedDatetime(): string
     {
         return $this->created_datetime;
     }
 
-    /**
-     * @param string $created_datetime
-     */
-    public function setCreatedDatetime(string $created_datetime)
+    public function setCreatedDatetime(string $created_datetime): void
     {
         $this->created_datetime = $created_datetime;
     }
 
-    /**
-     * @return string
-     */
-    public function getTimingDatetime()
+    public function getTimingDatetime(): string
     {
         return $this->timing_datetime;
     }
 
-    /**
-     * @param string $timing_datetime
-     */
-    public function setTimingDatetime(string $timing_datetime)
+    public function setTimingDatetime(string $timing_datetime): void
     {
         $this->timing_datetime = $timing_datetime;
     }
 
-    /**
-     * @return string
-     */
-    public function getRunDatetime()
+    public function getRunDatetime(): string
     {
         return $this->run_datetime;
     }
 
-    /**
-     * @param string $run_datetime
-     */
-    public function setRunDatetime(string $run_datetime)
+    public function setRunDatetime(string $run_datetime): void
     {
         $this->run_datetime = $run_datetime;
     }
 
-    /**
-     * @return string
-     */
-    public function getStatus()
+    public function getStatus(): string
     {
         return $this->status;
     }
 
-    /**
-     * @param string $status
-     */
-    public function setStatus(string $status)
+    public function setStatus(string $status): void
     {
         $this->status = $status;
     }
 
-    /**
-     * @return integer
-     */
-    public function getCounter()
+    public function getCounter(): int
     {
         return $this->counter;
     }
 
-    /**
-     * @param integer $counter
-     */
-    public function setCounter(int $counter)
+    public function setCounter(int $counter): void
     {
         $this->counter = $counter;
     }
 
-    /**
-     * @return string
-     */
-    public function getErrorMessage()
+    public function getErrorMessage(): string
     {
         return $this->error_message;
     }
 
-    /**
-     * @param string $error_message
-     */
-    public function setErrorMessage(string $error_message)
+    public function setErrorMessage(string $error_message): void
     {
         $this->error_message = $error_message;
     }

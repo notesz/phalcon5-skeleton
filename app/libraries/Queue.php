@@ -31,7 +31,7 @@ class Queue
      */
     public function add(string $task, array $data = [], string $timingDatetime = '')
     {
-        if ($timingDatetime == '') {
+        if ($timingDatetime === '') {
             $timingDatetime = \date('Y-m-d H:i:s');
         }
 
@@ -154,6 +154,10 @@ class Queue
                         )
                     );
 
+                if (!\class_exists($className)) {
+                    throw new \Exception('Queue handler class not found: ' . $className);
+                }
+
                 $process = new $className(\json_decode($queueItem->getData(), true));
                 $result = $process->process();
 
@@ -184,7 +188,7 @@ class Queue
             }
         }
 
-        if ($error != '') {
+        if ($error !== '') {
             return 'ERROR: ' . $error;
         }
 

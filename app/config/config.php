@@ -1,25 +1,22 @@
 <?php
 
-if (!isset($dotenv)) {
-    $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__ . '/../../..'));
-    $dotenv->load();
-}
-
-defined('ENVIRONMENT') || define('ENVIRONMENT', $_ENV['ENVIRONMENT'] ?: 'prod');
-
-defined('BASE_PATH') || define('BASE_PATH', realpath(dirname(__FILE__) . '/../..'));
-defined('APP_PATH') || define('APP_PATH', BASE_PATH . '/app');
-
 $version = file_get_contents(BASE_PATH . '/composer.json');
 $version = json_decode($version, true);
 $version = !empty($version['version']) ? $version['version'] : '';
 
-$revision = '';
+$revision = '12345';
 
-if ($_ENV['ENVIRONMENT'] == 'prod') {
-    $revision = \exec('git rev-parse --short HEAD');
-} else {
-    $revision = '12345';
+if ($_ENV['ENVIRONMENT'] === 'prod') {
+    $gitHeadFile = BASE_PATH . '/.git/HEAD';
+    if (\is_file($gitHeadFile)) {
+        $head = \trim(\file_get_contents($gitHeadFile));
+        if (\str_starts_with($head, 'ref: ')) {
+            $refFile = BASE_PATH . '/.git/' . \substr($head, 5);
+            $revision = \is_file($refFile) ? \substr(\trim(\file_get_contents($refFile)), 0, 7) : '';
+        } else {
+            $revision = \substr($head, 0, 7);
+        }
+    }
 }
 
 
@@ -40,7 +37,7 @@ return new \Phalcon\Config\Config([
         'username' => $_ENV['DATABASE_MASTER_USER'],
         'password' => $_ENV['DATABASE_MASTER_PASS'],
         'dbname'   => $_ENV['DATABASE_MASTER_NAME'],
-        'charset'  => 'utf8'
+        'charset'  => 'utf8mb4'
     ],
 
     'database_slave' => [
@@ -49,7 +46,7 @@ return new \Phalcon\Config\Config([
         'username' => $_ENV['DATABASE_SLAVE_USER'],
         'password' => $_ENV['DATABASE_SLAVE_PASS'],
         'dbname'   => $_ENV['DATABASE_SLAVE_NAME'],
-        'charset'  => 'utf8'
+        'charset'  => 'utf8mb4'
     ],
 
     'database_log' => [
@@ -107,7 +104,8 @@ return new \Phalcon\Config\Config([
         'smtpPort'          => $_ENV['MAIL_SMTP_PORT'],
         'smtpSecure'        => $_ENV['MAIL_SMTP_SECURE'],
         'smtpUsername'      => $_ENV['MAIL_SMTP_USER'],
-        'smtpPassword'      => $_ENV['MAIL_SMTP_PASSWORD']
+        'smtpPassword'      => $_ENV['MAIL_SMTP_PASSWORD'],
+        'smtpAllowSelfSigned' => ($_ENV['MAIL_SMTP_ALLOW_SELF_SIGNED'] ?? 'false') === 'true'
     ],
 
     'image' => [
@@ -147,7 +145,7 @@ return new \Phalcon\Config\Config([
     ],
 
     'keycloak' => [
-        'enable'        => ($_ENV['KEYCLOAK_ENABLE'] == 'true' ? true : false),
+        'enable'        => ($_ENV['KEYCLOAK_ENABLE'] === 'true'),
         'baseUri'       => $_ENV['KEYCLOAK_SERVER_BASEURI'],
         'authServerUrl' => $_ENV['KEYCLOAK_SERVER_URL'],
         'realm'         => $_ENV['KEYCLOAK_REALM'],

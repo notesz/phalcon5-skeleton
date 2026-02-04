@@ -5,22 +5,12 @@ namespace Skeleton\Traits;
 /**
  * HttpBehavior trait.
  *
- * @copyright Copyright (c) 2023 innobotics (https://innobotics.eu)
+ * @copyright Copyright (c) 2026 innobotics (https://innobotics.eu)
  * @author Norbert Lakatos <norbert@innobotics.eu>
  */
 trait HttpBehavior
 {
-
-    /**
-     * Set JSON response for AJAX, API request
-     *
-     * @param  string  $content
-     * @param  integer $statusCode
-     * @param  string  $statusMessage
-     *
-     * @return \Phalcon\Http\Response
-     */
-    public function jsonResponse($content, $statusCode = 200, $statusMessage = 'OK')
+    public function jsonResponse(mixed $content, int $statusCode = 200, string $statusMessage = 'OK'): \Phalcon\Http\Response
     {
         $content = json_encode($content);
 
@@ -31,5 +21,4 @@ trait HttpBehavior
 
         return $response;
     }
-
 }

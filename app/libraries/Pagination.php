@@ -12,20 +12,12 @@ class Pagination
 {
     protected $config;
 
-    /**
-     * Construct
-     */
-    function __construct()
+    public function __construct()
     {
         $this->config = Di::getDefault()->get('config');
     }
 
-    /**
-     * @param array $data
-     * @param int $page
-     * @return array
-     */
-    public function pager(array $data = [], int $page = 1)
+    public function pager(array $data = [], int $page = 1): array
     {
         $paginator = new PaginatorNativeArrayAdapter([
             'data'  => $data,
@@ -33,18 +25,20 @@ class Pagination
             'page'  => $page,
         ]);
 
+        $result = $paginator->paginate();
+
         return [
-            'items' => $paginator->paginate()->getItems(),
+            'items' => $result->getItems(),
             'pager' => [
-                'all_items_count' => $paginator->paginate()->getTotalItems(),
-                'total_pages'     => \ceil($paginator->paginate()->getTotalItems() / $this->config->pagination->perpage),
-                'total_items'     => $paginator->paginate()->getTotalItems(),
-                'limit'           => $paginator->paginate()->getLimit(),
-                'first'           => $paginator->paginate()->getFirst(),
-                'previous'        => $paginator->paginate()->getPrevious(),
-                'current'         => $paginator->paginate()->getCurrent(),
-                'next'            => $paginator->paginate()->getNext(),
-                'last'            => $paginator->paginate()->getLast()
+                'all_items_count' => $result->getTotalItems(),
+                'total_pages'     => (int) \ceil($result->getTotalItems() / $this->config->pagination->perpage),
+                'total_items'     => $result->getTotalItems(),
+                'limit'           => $result->getLimit(),
+                'first'           => $result->getFirst(),
+                'previous'        => $result->getPrevious(),
+                'current'         => $result->getCurrent(),
+                'next'            => $result->getNext(),
+                'last'            => $result->getLast()
             ]
         ];
     }

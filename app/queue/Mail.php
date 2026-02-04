@@ -61,13 +61,16 @@ class Mail
             $mailer->Password    = \Phalcon\Di\Di::getDefault()->getConfig()->mailer->smtpPassword;
             $mailer->XMailer     = \Phalcon\Di\Di::getDefault()->getConfig()->mailer->XMailer;
 
-            $mailer->SMTPOptions = [
-                'ssl' => [
-                    'verify_peer'       => false,
-                    'verify_peer_name'  => false,
-                    'allow_self_signed' => true
-                ]
-            ];
+            $mailerConfig = \Phalcon\Di\Di::getDefault()->getConfig()->mailer;
+            if (!empty($mailerConfig->smtpAllowSelfSigned)) {
+                $mailer->SMTPOptions = [
+                    'ssl' => [
+                        'verify_peer'       => false,
+                        'verify_peer_name'  => false,
+                        'allow_self_signed' => true
+                    ]
+                ];
+            }
 
             $mailer->isHTML(true);
 
@@ -91,8 +94,8 @@ class Mail
                         $mailer->AddAttachment(
                             $attachments['filepath'],
                             $attachments['name'],
-                            $encoding = 'base64',
-                            $type = $attachments['type']
+                            'base64',
+                            $attachments['type']
                         );
                     }
                 }
@@ -107,7 +110,5 @@ class Mail
         } catch (\Exception $e) {
             return $e->getMessage();
         }
-
-        return '?';
     }
 }

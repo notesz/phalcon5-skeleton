@@ -7,165 +7,111 @@ use Skeleton\Behaviors\Loggable;
 /**
  * Class Files
  */
-class Files extends \Skeleton\Common\Models\ModelBase
+class Files extends ModelBase
 {
-    protected $id;
-    protected $code;
-    protected $title;
-    protected $filename;
-    protected $dirname;
-    protected $extension;
-    protected $mimetype;
-    protected $filesize;
-    protected $created_date;
+    protected ?int $id = null;
+    protected string $code = '';
+    protected string $title = '';
+    protected string $filename = '';
+    protected string $dirname = '';
+    protected string $extension = '';
+    protected string $mimetype = '';
+    protected string $filesize = '';
+    protected string $created_date = '';
 
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
 
         $this->addBehavior(new Loggable());
     }
 
-    /**
-     * @return integer
-     */
-    public function getId()
+    public function getId(): ?int
     {
         return $this->id;
     }
 
-    /**
-     * @param integer $id
-     */
-    public function setId($id)
+    public function setId(?int $id): void
     {
         $this->id = $id;
     }
 
-    /**
-     * @return string
-     */
-    public function getCode()
+    public function getCode(): string
     {
         return $this->code;
     }
 
-    /**
-     * @param string $code
-     */
-    public function setCode(string $code)
+    public function setCode(string $code): void
     {
         $this->code = $code;
     }
 
-    /**
-     * @return string
-     */
-    public function getTitle()
+    public function getTitle(): string
     {
         return $this->title;
     }
 
-    /**
-     * @param string $title
-     */
-    public function setTitle(string $title)
+    public function setTitle(string $title): void
     {
         $this->title = $title;
     }
 
-    /**
-     * @return string
-     */
-    public function getFilename()
+    public function getFilename(): string
     {
         return $this->filename;
     }
 
-    /**
-     * @param string $filename
-     */
-    public function setFilename(string $filename)
+    public function setFilename(string $filename): void
     {
         $this->filename = $filename;
     }
 
-    /**
-     * @return string
-     */
-    public function getDirname()
+    public function getDirname(): string
     {
         return $this->dirname;
     }
 
-    /**
-     * @param string $dirname
-     */
-    public function setDirname(string $dirname)
+    public function setDirname(string $dirname): void
     {
         $this->dirname = $dirname;
     }
 
-    /**
-     * @return string
-     */
-    public function getExtension()
+    public function getExtension(): string
     {
         return $this->extension;
     }
 
-    /**
-     * @param string $extension
-     */
-    public function setExtension(string $extension)
+    public function setExtension(string $extension): void
     {
         $this->extension = $extension;
     }
 
-    /**
-     * @return string
-     */
-    public function getMimetype()
+    public function getMimetype(): string
     {
         return $this->mimetype;
     }
 
-    /**
-     * @param string $mimetype
-     */
-    public function setMimetype(string $mimetype)
+    public function setMimetype(string $mimetype): void
     {
         $this->mimetype = $mimetype;
     }
 
-    /**
-     * @return string
-     */
-    public function getFilesize()
+    public function getFilesize(): string
     {
         return $this->filesize;
     }
 
-    /**
-     * @param string $filesize
-     */
-    public function setFilesize(string $filesize)
+    public function setFilesize(string $filesize): void
     {
         $this->filesize = $filesize;
     }
 
-    /**
-     * @return string
-     */
-    public function getCreatedDate()
+    public function getCreatedDate(): string
     {
         return $this->created_date;
     }
 
-    /**
-     * @param string $created_date
-     */
-    public function setCreatedDate(string $created_date)
+    public function setCreatedDate(string $created_date): void
     {
         $this->created_date = $created_date;
     }

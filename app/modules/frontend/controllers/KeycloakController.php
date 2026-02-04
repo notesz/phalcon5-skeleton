@@ -10,7 +10,7 @@ namespace Skeleton\Modules\Frontend\Controllers;
  */
 class KeycloakController extends \Skeleton\Common\Controllers\ControllerBase
 {
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
     }

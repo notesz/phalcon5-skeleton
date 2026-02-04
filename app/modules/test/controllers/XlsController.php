@@ -5,12 +5,12 @@ namespace Skeleton\Modules\Test\Controllers;
 /**
  * XLS controller.
  *
- * @copyright Copyright (c) 2023 innobotics (https://innobotics.eu)
+ * @copyright Copyright (c) 2026 innobotics (https://innobotics.eu)
  * @author Norbert Lakatos <norbert@innobotics.eu>
  */
 class XlsController extends \Skeleton\Modules\Test\Controllers\ControllerBase
 {
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
     }

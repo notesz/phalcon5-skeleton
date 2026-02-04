@@ -15,7 +15,7 @@ use Phalcon\Logger\Exception;
 class Log
 {
     protected $config;
-    protected $logger;
+    protected Logger $logger;
 
     /**
      * @throws Exception
@@ -24,127 +24,73 @@ class Log
     {
         $this->config = Di::getDefault()->get('config');
 
-        if (!is_dir($this->config->log->dir . date('Y') . '/')) {
-            mkdir($this->config->log->dir . date('Y') . '/');
+        $logDir = $this->config->log->dir . date('Y') . '/';
+        if (!is_dir($logDir)) {
+            @mkdir($logDir, 0755, true);
         }
 
-        switch ($this->config->log->format) {
-            case 'json':
-                $formatter = new Json();
-                $formatter->setDateFormat($this->config->log->format_date);
-                break;
-            case 'line':
-            default:
-                $formatter = new Line();
-                $formatter->setFormat($this->config->log->format_line);
-                $formatter->setDateFormat($this->config->log->format_date);
-        }
+        $formatter = match ($this->config->log->format) {
+            'json' => (function () {
+                $f = new Json();
+                $f->setDateFormat($this->config->log->format_date);
+                return $f;
+            })(),
+            default => (function () {
+                $f = new Line();
+                $f->setFormat($this->config->log->format_line);
+                $f->setDateFormat($this->config->log->format_date);
+                return $f;
+            })(),
+        };
 
         $adapter = new Stream(
-            $this->config->log->dir . date('Y') . '/' . $this->config->project . '.' . date('Ymd') . '.log'
+            $logDir . $this->config->project . '.' . date('Ymd') . '.log'
         );
         $adapter->setFormatter($formatter);
 
-        $this->logger  = new Logger(
+        $this->logger = new Logger(
             'messages', [
                 'main' => $adapter
             ]
         );
     }
 
-    /**
-     * Debugging information that reveals the details of the event in detail.
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function debug($string = '')
+    public function debug(string $string = ''): void
     {
         $this->logger->debug($string);
     }
 
-    /**
-     * Any interesting events. For instance: user has signed in.
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function info($string = '')
+    public function info(string $string = ''): void
     {
         $this->logger->info($string);
     }
 
-    /**
-     * Important events within the expected behavior.
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function notice($string = '')
+    public function notice(string $string = ''): void
     {
         $this->logger->notice($string);
     }
 
-    /**
-     * Exceptional cases which are still not errors.
-     * For example usage of a deprecated method or wrong API request
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function warning($string = '')
+    public function warning(string $string = ''): void
     {
         $this->logger->warning($string);
     }
 
-    /**
-     * Errors to be monitored, but which don't require an urgent fixing.
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function error($string = '')
+    public function error(string $string = ''): void
     {
         $this->logger->error($string);
     }
 
-    /**
-     * Critical state or an event. For instance: unavailability of a component or an unhandled exception.
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function critical($string = '')
+    public function critical(string $string = ''): void
     {
         $this->logger->critical($string);
     }
 
-    /**
-     * Error and an event to be solved in the shortest time. For example, the database is unavailable.
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function alert($string = '')
+    public function alert(string $string = ''): void
     {
         $this->logger->alert($string);
     }
 
-    /**
-     * Whole app/system is completely out of order.
-     *
-     * @param $string
-     * @return void
-     * @throws Exception
-     */
-    public function emergency($string = '')
+    public function emergency(string $string = ''): void
     {
         $this->logger->emergency($string);
     }
