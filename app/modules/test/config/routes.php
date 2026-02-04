@@ -30,5 +30,13 @@ $router->add('/test/phpinfo', [
     'action'     => 'phpinfo'
 ])->setName('test-phpinfo-phpinfo');
 
+// xdebug
+$router->add('/test/xdebug', [
+    'namespace'  => 'Skeleton\Modules\Test\Controllers',
+    'module'     => 'test',
+    'controller' => 'xdebug',
+    'action'     => 'xdebug'
+])->setName('test-xdebug-xdebug');
+
 // xls
 include __DIR__ . '/routes_xls.php';

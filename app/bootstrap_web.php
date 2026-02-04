@@ -13,8 +13,6 @@ use Phalcon\Di\ServiceProviderInterface;
 
 ini_set('memory_limit', '512M');
 
-error_reporting(0);
-
 date_default_timezone_set('Europe/Budapest');
 
 define('BASE_PATH', dirname(__DIR__));
@@ -32,6 +30,17 @@ try {
      */
     $dotenv = Dotenv\Dotenv::createImmutable(BASE_PATH);
     $dotenv->load();
+
+    /**
+     * Error reporting
+     */
+    if ($_ENV['ENVIRONMENT'] === 'dev') {
+        error_reporting(E_ALL);
+        ini_set('display_errors', '1');
+    } else {
+        error_reporting(0);
+        ini_set('display_errors', '0');
+    }
 
     /**
      * The FactoryDefault Dependency Injector automatically registers the services that

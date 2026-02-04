@@ -1,0 +1,50 @@
+<h1>Xdebug test</h1>
+
+<p>Set breakpoints in <code>XdebugController::xdebugAction()</code> and reload this page with the debug session active.</p>
+
+<table class="table table-bordered table-sm mt-4">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>What to try</th>
+            <th>Result</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Scalar variables</td>
+            <td><code><?= $string ?></code>, <code><?= $number ?></code>, <code><?= $pi ?></code>, <code><?= $flag ? 'true' : 'false' ?></code></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Array inspection</td>
+            <td><?php foreach ($users as $u): ?><code><?= $u['name'] ?></code> <?php endforeach; ?></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Loop — step through with F8</td>
+            <td><?php foreach ($roles as $name => $role): ?><code><?= $name ?>: <?= $role ?></code> <?php endforeach; ?></td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Step Into (F7) — recursive factorial</td>
+            <td><code>6! = <?= $factorial ?></code></td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Object — DI config</td>
+            <td>Project: <code><?= $project ?></code></td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Conditional breakpoint (<code>$i === 3</code>)</td>
+            <td><?php foreach ($squares as $i => $sq): ?><code><?= $i ?>²=<?= $sq ?></code> <?php endforeach; ?></td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Exception breakpoint</td>
+            <td><code><?= $errorMessage ?></code></td>
+        </tr>
+    </tbody>
+</table>
