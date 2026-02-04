@@ -15,10 +15,10 @@ class Queue extends ModelBase
 
     protected ?int $id = null;
     protected string $task = '';
-    protected string $data = '';
+    protected ?string $data = null;
     protected string $created_datetime = '';
     protected string $timing_datetime = '';
-    protected string $run_datetime = '';
+    protected ?string $run_datetime = null;
     protected string $status = '';
     protected int $counter = 0;
     protected string $error_message = '';
@@ -48,7 +48,7 @@ class Queue extends ModelBase
         $this->task = $task;
     }
 
-    public function getData(): string
+    public function getData(): ?string
     {
         return $this->data;
     }
@@ -78,7 +78,7 @@ class Queue extends ModelBase
         $this->timing_datetime = $timing_datetime;
     }
 
-    public function getRunDatetime(): string
+    public function getRunDatetime(): ?string
     {
         return $this->run_datetime;
     }
