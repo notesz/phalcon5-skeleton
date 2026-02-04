@@ -1,5 +1,20 @@
 <?php
 
+/**
+ * Guard: define constants and load env if config.php is loaded outside
+ * the bootstrap chain (e.g. Phalcon Migrations).
+ */
+if (!defined('BASE_PATH')) {
+    define('BASE_PATH', dirname(__DIR__, 2));
+}
+if (!defined('APP_PATH')) {
+    define('APP_PATH', BASE_PATH . '/app');
+}
+if (empty($_ENV['ENVIRONMENT'])) {
+    $dotenv = \Dotenv\Dotenv::createImmutable(BASE_PATH);
+    $dotenv->load();
+}
+
 $version = file_get_contents(BASE_PATH . '/composer.json');
 $version = json_decode($version, true);
 $version = !empty($version['version']) ? $version['version'] : '';
