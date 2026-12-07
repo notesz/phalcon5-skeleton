@@ -23,7 +23,7 @@ class ElasticProvider implements ServiceProviderInterface
      */
     public function register(DiInterface $di): void
     {
-        $di->set($this->providerName, function() {
+        $di->setShared($this->providerName, function() {
             return new Elastic();
         });
     }

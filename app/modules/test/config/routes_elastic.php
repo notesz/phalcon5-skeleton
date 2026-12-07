@@ -19,7 +19,7 @@ $router->add('/test/elastic/create', [
     'module'     => 'test',
     'controller' => 'elastic',
     'action'     => 'createIndex'
-])->setName('test-elastic-createindex');
+])->via(['POST'])->setName('test-elastic-createindex');
 
 $router->add('/test/elastic/index', [
     'namespace'  => 'Skeleton\Modules\Test\Controllers',
@@ -47,25 +47,18 @@ $router->add('/test/elastic/{indexName:[a-z0-9_-]+}/document/{id:[0-9]+}/delete'
     'module'     => 'test',
     'controller' => 'elastic',
     'action'     => 'delete'
-])->setName('test-elastic-document-delete');
-
-$router->add('/test/elastic/delete/{id:[0-9]+}', [
-    'namespace'  => 'Skeleton\Modules\Test\Controllers',
-    'module'     => 'test',
-    'controller' => 'elastic',
-    'action'     => 'delete'
-])->setName('test-elastic-delete');
+])->via(['POST'])->setName('test-elastic-document-delete');
 
 $router->add('/test/elastic/disable-disk-watermark', [
     'namespace'  => 'Skeleton\Modules\Test\Controllers',
     'module'     => 'test',
     'controller' => 'elastic',
     'action'     => 'disableDiskWatermark'
-])->setName('test-elastic-disable-disk-watermark');
+])->via(['POST'])->setName('test-elastic-disable-disk-watermark');
 
-$router->add('/test/elastic/delete-index/{indice}', [
+$router->add('/test/elastic/delete-index/{indexName:[a-z0-9_-]+}', [
     'namespace'  => 'Skeleton\Modules\Test\Controllers',
     'module'     => 'test',
     'controller' => 'elastic',
     'action'     => 'deleteIndex'
-])->setName('test-elastic-deleteindex');
+])->via(['POST'])->setName('test-elastic-deleteindex');

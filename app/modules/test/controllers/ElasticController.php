@@ -12,6 +12,8 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
 {
     private string $indexName = 'phalcon-test';
 
+    private \Skeleton\Library\Elastic $elastic;
+
     private $mappings = [
         'properties' => [
             'id' => [
@@ -33,19 +35,20 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
     public function initialize(): void
     {
         parent::initialize();
+        $this->elastic = $this->getDI()->getElastic();
     }
 
     public function listAction()
     {
         $this->view->setVar('mappings', $this->mappings);
-        $this->view->setVar('indices', $this->getDI()->getElastic()->getIndices());
+        $this->view->setVar('indices', $this->elastic->getIndices());
     }
 
     public function documentsAction()
     {
         $indexName = $this->dispatcher->getParam('indexName');
 
-        $result = $this->getDI()->getElastic()->search($indexName);
+        $result = $this->elastic->search($indexName);
 
         $this->view->setVar('documents', $result['success'] ? $result['data'] : []);
         $this->view->setVar('searchError', $result['success'] ? '' : $result['message']);
@@ -54,7 +57,7 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
 
     public function infoAction()
     {
-        $this->view->setVar('info', $this->getDI()->getElastic()->info());
+        $this->view->setVar('info', $this->elastic->info());
     }
 
     public function createIndexAction()
@@ -69,7 +72,7 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
             );
         }
 
-        $result = $this->getDI()->getElastic()->createIndex($indexName, $this->mappings);
+        $result = $this->elastic->createIndex($indexName, $this->mappings);
 
         if ($result['success']) {
             $this->flash->success('The ' . $indexName . ' index has been created.');
@@ -86,9 +89,9 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
 
     public function deleteIndexAction()
     {
-        $indice = $this->dispatcher->getParam('indice');
+        $indexName = $this->dispatcher->getParam('indexName');
 
-        $result = $this->getDI()->getElastic()->deleteIndex($indice);
+        $result = $this->elastic->deleteIndex($indexName);
 
         if ($result['success']) {
             $this->flash->success($result['message']);
@@ -121,7 +124,7 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
                 'public_date' => $publicDate
             ];
 
-            $result = $this->getDI()->getElastic()->index($indexName, $id, $body);
+            $result = $this->elastic->index($indexName, $id, $body);
 
             if ($result['success']) {
                 $this->flash->success('Document indexed successfully.');
@@ -139,7 +142,7 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
 
     public function disableDiskWatermarkAction()
     {
-        $result = $this->getDI()->getElastic()->disableDiskWatermark();
+        $result = $this->elastic->disableDiskWatermark();
 
         if ($result['success']) {
             $this->flash->success('Disk watermark check disabled.');
@@ -157,7 +160,7 @@ class ElasticController extends \Skeleton\Modules\Test\Controllers\ControllerBas
         $id = (int) $this->dispatcher->getParam('id');
         $indexName = $this->dispatcher->getParam('indexName', null, $this->indexName);
 
-        $result = $this->getDI()->getElastic()->delete($indexName, $id);
+        $result = $this->elastic->delete($indexName, $id);
 
         if ($result['success']) {
             $this->flash->success('Document deleted successfully.');

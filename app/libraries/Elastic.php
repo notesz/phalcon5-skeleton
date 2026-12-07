@@ -2,6 +2,7 @@
 
 namespace Skeleton\Library;
 
+use \Elastic\Elasticsearch\Client as ElasticClient;
 use \Elastic\Elasticsearch\ClientBuilder as ElasticClientBuilder;
 
 /**
@@ -9,8 +10,8 @@ use \Elastic\Elasticsearch\ClientBuilder as ElasticClientBuilder;
  */
 class Elastic
 {
-    protected $config;
-    protected $client;
+    protected \Phalcon\Config\Config $config;
+    protected ElasticClient $client;
 
     public function __construct()
     {
@@ -27,19 +28,20 @@ class Elastic
             ->build();
     }
 
-    public function info()
+    public function info(): array
     {
         try {
             $info = $this->client->info();
 
             return [
-                'reason' => $info->getReasonPhrase(),
-                'status' => $info->getStatusCode(),
+                'success' => true,
+                'status'  => $info->getStatusCode(),
+                'reason'  => $info->getReasonPhrase(),
                 'headers' => $info->getHeaders(),
-                'message' => $info->getReasonPhrase()
             ];
         } catch (\Exception $e) {
             return [
+                'success' => false,
                 'message' => $e->getMessage()
             ];
         }
@@ -108,11 +110,15 @@ class Elastic
 
     public function getIndices() : array
     {
-        $response = $this->client->cat()->indices([
-            'format' => 'json'
-        ]);
+        try {
+            $response = $this->client->cat()->indices([
+                'format' => 'json'
+            ]);
 
-        return $response->asArray();
+            return $response->asArray();
+        } catch (\Exception $e) {
+            return [];
+        }
     }
 
     public function index(string $index, int $id, array $body = []) : array
@@ -158,27 +164,27 @@ class Elastic
         }
     }
 
-    public function search(string $index) : array
+    public function search(string $index, array $query = []) : array
     {
         try {
+            $body = empty($query)
+                ? ['query' => ['match_all' => (object)[]]]
+                : $query;
+
             $response = $this->client->search([
                 'index' => $index,
-                'body' => [
-                    'query' => [
-                        'match_all' => (object)[]
-                    ]
-                ]
+                'body'  => $body
             ]);
 
             return [
                 'success' => true,
-                'data' => $response->asArray()['hits']['hits'],
+                'data'    => $response->asArray()['hits']['hits'],
                 'message' => ''
             ];
         } catch (\Exception $e) {
             return [
                 'success' => false,
-                'data' => [],
+                'data'    => [],
                 'message' => $e->getMessage()
             ];
         }
