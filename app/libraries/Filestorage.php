@@ -79,12 +79,13 @@ class Filestorage
 
             // Generate code and folder name
             $code = \date('Ym')
-                . $this->helper->getRandomString(10);
+                . $this->helper->getRandomString(6);
 
-            $dirname = '';
-            for ($i = 0; $i < \strlen($code); $i++) {
-                $dirname = $dirname . '/' . \substr($code, $i, 1);
-            }
+            $dirname = '/' . \substr($code, 0, 4)    // year:   2026
+                     . '/' . \substr($code, 4, 2)    // month:  12
+                     . '/' . \substr($code, 6, 2)    // pair 1
+                     . '/' . \substr($code, 8, 2)    // pair 2
+                     . '/' . \substr($code, 10, 2);  // pair 3
 
 
             // Read extension and mime type
