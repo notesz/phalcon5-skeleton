@@ -17,6 +17,7 @@ use Skeleton\Providers\UrlProvider;
 use Skeleton\Providers\SessionProvider;
 use Skeleton\Providers\FlashProvider;
 use Skeleton\Providers\KeycloakProvider;
+use Skeleton\Providers\ElasticProvider;
 
 return [
     'cli' => [
@@ -30,7 +31,8 @@ return [
         ImageProvider::class,
         FileStorageProvider::class,
         XlsProvider::class,
-        KeycloakProvider::class
+        KeycloakProvider::class,
+        ElasticProvider::class
     ],
     'web' => [
         ConfigProvider::class,
@@ -49,6 +51,7 @@ return [
         UrlProvider::class,
         SessionProvider::class,
         FlashProvider::class,
-        KeycloakProvider::class
+        KeycloakProvider::class,
+        ElasticProvider::class
     ]
 ];

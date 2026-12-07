@@ -100,6 +100,13 @@ return new \Phalcon\Config\Config([
         'keyPrefix' => '_' . $_ENV['PROJECT']
     ],
 
+    'elastic' => [
+        'host'     => $_ENV['ELASTIC_HOST'],
+        'port'     => $_ENV['ELASTIC_PORT'],
+        'username' => 'elastic',
+        'password' => $_ENV['ELASTIC_PASSWORD']
+    ],
+
     'session' => [
         'expire' => 3600
     ],

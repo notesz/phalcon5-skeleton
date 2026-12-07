@@ -22,6 +22,9 @@ include __DIR__ . '/routes_image.php';
 // filestorage
 include __DIR__ . '/routes_filestorage.php';
 
+// elastic
+include __DIR__ . '/routes_elastic.php';
+
 // phpinfo
 $router->add('/test/phpinfo', [
     'namespace'  => 'Skeleton\Modules\Test\Controllers',

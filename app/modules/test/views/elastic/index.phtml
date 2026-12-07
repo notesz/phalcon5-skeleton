@@ -1,0 +1,24 @@
+<h1>ElasticSearch test</h1>
+
+<h2>Add Document <small class="text-muted fs-6">(index: <?=$indexName?>)</small></h2>
+
+<form action="<?=$this->url->get(['for' => 'test-elastic-document-add', 'indexName' => $indexName])?>" method="post">
+    <div class="mb-3">
+        <label class="form-label" for="id">ID (integer)</label>
+        <input type="number" class="form-control" id="id" name="id" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="title">Title</label>
+        <input type="text" class="form-control" id="title" name="title" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="content">Content</label>
+        <textarea class="form-control" id="content" name="content" rows="4"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="public_date">Public date</label>
+        <input type="datetime-local" class="form-control" id="public_date" name="public_date" value="<?=date('Y-m-d\TH:i')?>" />
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="<?=$this->url->get(['for' => 'test-elastic-documents', 'indexName' => $indexName])?>" class="btn btn-secondary">Cancel</a>
+</form>

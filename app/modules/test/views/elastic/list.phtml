@@ -1,0 +1,59 @@
+<h1>ElasticSearch test</h1>
+
+<h2>Index management</h2>
+
+<h4>Create index</h4>
+
+<form action="<?=$this->url->get(['for' => 'test-elastic-createindex'])?>" method="post" class="mb-3">
+    <div class="mb-2">
+        <input type="text" class="form-control" name="index_name" placeholder="Index name"
+               pattern="[a-z0-9_-]+" title="Only lowercase letters (a-z), numbers, hyphens and underscores are allowed." required />
+        <div class="form-text">Only lowercase letters (a–z), numbers, hyphens and underscores are allowed.</div>
+    </div>
+    <div class="mb-2">
+        <textarea class="form-control font-monospace" disabled style="height: 200px;"><?php print_r($mappings)?></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Create index</button>
+</form>
+
+<h4>Indexes</h4>
+
+<table class="table table-striped table-hover">
+    <thead>
+    <tr>
+        <th scope="col">Index</th>
+        <th scope="col">Health</th>
+        <th scope="col">Status</th>
+        <th scope="col">Docs count</th>
+        <th scope="col">Store size</th>
+        <th scope="col">&nbsp;</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($indices as $item) : ?>
+        <tr>
+            <td><?=$item['index']?></td>
+            <td><?=$item['health']?></td>
+            <td><?=$item['status']?></td>
+            <td><?=$item['docs.count']?></td>
+            <td><?=$item['store.size']?></td>
+            <td>
+                <a class="btn btn-primary btn-sm" href="<?=$this->url->get(['for' => 'test-elastic-documents', 'indexName' => $item['index']])?>">Documents</a>
+                <a class="btn btn-danger btn-sm" href="<?=$this->url->get(['for' => 'test-elastic-deleteindex', 'indice' => $item['index']])?>">Delete</a>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    <?php if (empty($indices)) : ?>
+        <tr><td colspan="6" class="text-muted">No indices.</td></tr>
+    <?php endif; ?>
+    </tbody>
+</table>
+
+<hr />
+
+<h2>Tools</h2>
+
+<p>
+    <a class="btn btn-secondary btn-sm" href="<?=$this->url->get(['for' => 'test-elastic-info'])?>">Info</a>
+    <a class="btn btn-warning btn-sm" href="<?=$this->url->get(['for' => 'test-elastic-disable-disk-watermark'])?>">Disable disk watermark</a>
+</p>

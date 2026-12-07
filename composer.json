@@ -16,7 +16,8 @@
     "softcreatr/php-mime-detector": "5.1.0",
     "peppeocchi/php-cron-scheduler": "^4.0",
     "phpoffice/phpspreadsheet": "5.4.0",
-    "stevenmaguire/oauth2-keycloak": "5.1.0"
+    "stevenmaguire/oauth2-keycloak": "5.1.0",
+    "elasticsearch/elasticsearch": "^8.19"
   },
   "authors" : [
     { "name": "Norbert Lakatos", "email": "norbert@innobotics.eu" }
@@ -39,5 +40,10 @@
   },
   "keywords" : [ "skeleton" ],
   "type" : "project",
-  "homepage" : "https://innobotics.eu"
+  "homepage" : "https://innobotics.eu",
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  }
 }
